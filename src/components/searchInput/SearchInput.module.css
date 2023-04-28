@@ -1,0 +1,19 @@
+.searchInput {
+  /* border: 3px dashed #000; */
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  max-width: 300px;
+  color: #000;
+}
+.searchInput input {
+  outline: none;
+}
+.searchInput input::placeholder {
+  color: #000;
+}
+
+.searchInput button {
+  width: 60px;
+  text-align: end;
+}

@@ -12,27 +12,9 @@
   height: 64px;
   background-color: #fff;
   border: 3px dashed #000;
+  padding-left: 15px;
 }
 .content {
   background-color: #fff;
   overflow-x: scroll;
 }
-.App input::placeholder {
-  color: #000;
-}
-.App input {
-  border: #000 3px dashed;
-  border-radius: 30px;
-}
-
-.App button:first-child {
-  background-color: #fff;
-  border: 3px dashed #000;
-}
-
-/* .App button span {
-  color: #000;
-} */
-/* .inputSearchMovie input {
-  background-color: #000;
-} */

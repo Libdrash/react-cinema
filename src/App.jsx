@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { Layout } from 'antd'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import axios from 'axios'
 import masterKey from './master-key'
 import MoviesList from './components/moviesList/MoviesList'
-import './App.css'
 import SearchInput from './components/searchInput/SearchInput'
+import './App.css'
 
 function App() {
   const url = 'https://api.jsonbin.io/v3/b/644938638e4aa6225e916a53/latest'
@@ -37,19 +38,24 @@ function App() {
   }
 
   return (
-    <div className="App">
-      <Header className="header">
-        <h1>LOCinema</h1>
-        <SearchInput
-          handleClickFilterMovies={handleClickFilterMovies}
-          search={search}
-          handleSetSearchValue={handleSetSearchValue}
-        />
-      </Header>
-      <Content className="content">
-        <MoviesList movies={movies} />
-      </Content>
-    </div>
+    <BrowserRouter>
+      <div className="App">
+        <Header className="header">
+          <h1>LOCinema</h1>
+          <SearchInput
+            handleClickFilterMovies={handleClickFilterMovies}
+            search={search}
+            handleSetSearchValue={handleSetSearchValue}
+          />
+        </Header>
+        <Content className="content">
+          <Routes>
+            <Route />
+          </Routes>
+          <MoviesList movies={movies} />
+        </Content>
+      </div>
+    </BrowserRouter>
   )
 }
 

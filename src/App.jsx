@@ -10,28 +10,42 @@ function App() {
   const url = 'https://api.jsonbin.io/v3/b/644938638e4aa6225e916a53/latest'
   const [movies, setMovies] = useState([])
   const { Header, Content } = Layout
+  const [search, setSearch] = useState('')
 
   useEffect(() => {
-    axios
-      .get(url, {
-        headers: {
-          'X-Master-Key': masterKey,
-        },
-      })
-      .then((response) => {
-        setMovies(response.data.record.record.movies)
-      })
-      .catch((error) => {
-        throw ('Oh, No!', error)
-      })
-  }, [])
+    if (movies.length === 0 || search === '')
+      axios
+        .get(url, {
+          headers: {
+            'X-Master-Key': masterKey,
+          },
+        })
+        .then((response) => {
+          setMovies(response.data.record.record.movies)
+        })
+        .catch((error) => {
+          throw ('Oh, No!', error)
+        })
+  }, [search, movies.length])
+
+  const handleSetSearchValue = (event) => setSearch(event.target.value)
+  const handleClickFilterMovies = () => {
+    const filteredMovies = movies.filter((movie) =>
+      movie.name.toLowerCase().includes(search.toLowerCase())
+    )
+    setMovies(filteredMovies)
+  }
 
   return (
     <div className="App">
       <Header className="header">
-        <h1>#FFF_Cinema</h1>
+        <h1>LOCinema</h1>
+        <SearchInput
+          handleClickFilterMovies={handleClickFilterMovies}
+          search={search}
+          handleSetSearchValue={handleSetSearchValue}
+        />
       </Header>
-      <SearchInput />
       <Content className="content">
         <MoviesList movies={movies} />
       </Content>

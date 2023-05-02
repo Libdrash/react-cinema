@@ -1,20 +1,36 @@
+body {
+  margin: 0;
+  background-color: #000;
+}
 .App {
   text-align: center;
-  margin: 30px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  color: #dddddd;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 100;
+  font-size: 40px;
+  background: linear-gradient(45deg, #ffffff 30%, #40d05d 66%, #01551a 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h3 {
+  font-size: 20px;
 }
 
 .header {
-  text-align: start;
+  text-align: center;
   color: #000;
-  height: 64px;
   background-color: #fff;
-  border: 3px dashed #000;
-  padding-left: 15px;
-}
-.content {
-  background-color: #fff;
-  overflow-x: scroll;
+  display: flex;
+  flex-direction: column;
+  height: 120px;
+  background: url('https://catherineasquithgallery.com/uploads/posts/2023-02/1676578602_catherineasquithgallery-com-p-krasivii-izumrudnii-fon-184.jpg')
+    no-repeat bottom;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }

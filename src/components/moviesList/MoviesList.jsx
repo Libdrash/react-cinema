@@ -1,27 +1,35 @@
-/* eslint-disable react/prop-types */
+import PropTypes from 'prop-types'
 import React from 'react'
 import styles from './MoviesList.module.css'
 
 function MoviesList(props) {
   const { movies } = props
+  const renderMovies = () =>
+    movies.map((movie) => (
+      <div className={styles.afisha__item} key={movie.id}>
+        <img
+          className={styles.afisha__item__image}
+          src={movie.img}
+          alt={movie.name}
+        />
+        <h3>{movie.name}</h3>
+        <p className={styles.afisha__item__price} type="button">
+          {movie.price} руб.
+        </p>
+      </div>
+    ))
 
-  return (
-    <div className={styles.afisha}>
-      {' '}
-      {movies.map((movie) => (
-        <div className={styles.afisha__item} key={movie.id}>
-          <h3>{movie.name}</h3>
-          <img
-            className={styles.afisha__item__image}
-            src={movie.img}
-            alt={movie.name}
-          />
-          <button className={styles.afisha__item__button} type="button">
-            {movie.price} руб.
-          </button>
-        </div>
-      ))}
-    </div>
-  )
+  return <div className={styles.afisha}>{renderMovies()}</div>
 }
+MoviesList.propTypes = {
+  movies: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.number,
+      img: PropTypes.string,
+      name: PropTypes.string,
+      seats: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.number)),
+    })
+  ).isRequired,
+}
+
 export default MoviesList

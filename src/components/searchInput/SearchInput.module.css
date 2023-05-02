@@ -1,19 +1,29 @@
 .searchInput {
-  /* border: 3px dashed #000; */
-  border-radius: 15px;
   display: flex;
-  justify-content: space-between;
-  max-width: 300px;
   color: #000;
+  border: 1px solid rgba(139, 177, 158, 0.3);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  align-self: center;
+  text-align: center;
+  height: 30px;
+  padding: 0 10px;
 }
 .searchInput input {
   outline: none;
+  border-color: #6b8e23;
+  color: #dddddd;
+  background-color: transparent;
+  font-weight: 400;
 }
 .searchInput input::placeholder {
-  color: #000;
+  color: #dddddd;
 }
-
 .searchInput button {
-  width: 60px;
-  text-align: end;
+  background-color: transparent;
+  border-left: 1px solid rgba(139, 177, 158, 0.3);
+  color: #dddddd;
+  display: flex;
+  align-items: center;
+  padding-left: 5px;
 }

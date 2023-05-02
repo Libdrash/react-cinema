@@ -1,42 +1,21 @@
 .afisha {
   display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  gap: 30px;
+  flex-wrap: wrap;
   box-sizing: border-box;
+  justify-content: center;
+  gap: 30px;
+  padding: 35px;
 }
 
 .afisha__item {
-  border: 3px dashed black;
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
-  max-width: 305px;
-  height: 600px;
-  justify-content: center;
-  gap: 30px;
-  padding: 10px 0;
   line-height: normal;
+  max-width: 230px;
+  gap: 15px;
+  text-align: left;
 }
 .afisha__item__image {
-  max-width: 300px;
-  padding: 0 5px;
-  border-radius: 20%;
-  height: 400px;
-}
-.afisha__item__button {
-  background-color: rgba(0, 0, 0, 0.75);
-  color: #fff;
-  border: #fff 3px dashed;
-  margin: 5px;
-  padding: 5px;
-  width: 100px;
-  align-self: center;
-}
-.afisha__item h3 {
-  word-wrap: break-word;
-  height: auto;
-  margin-bottom: 10px;
-  border-top: 3px solid #000;
-  border-bottom: 3px solid #000;
+  max-height: 300px;
 }

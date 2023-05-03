@@ -5,6 +5,7 @@ import axios from 'axios'
 import masterKey from './master-key'
 import MoviesList from './components/moviesList/MoviesList'
 import SearchInput from './components/searchInput/SearchInput'
+import MovieItem from './components/movieItem/MovieItem'
 import './App.css'
 
 function App() {
@@ -29,6 +30,8 @@ function App() {
         })
   }, [search, movies.length])
 
+  // const navigate = useNavigate()
+
   const handleSetSearchValue = (event) => setSearch(event.target.value)
   const handleClickFilterMovies = () => {
     const filteredMovies = movies.filter((movie) =>
@@ -36,23 +39,32 @@ function App() {
     )
     setMovies(filteredMovies)
   }
+  const handlePressKeyFilterMovies = () => {
+    if (movies.length === 1) {
+      window.history.pushState('', '', `/${movies[0].id}`)
+      // navigate('/:id')
+      // navigate(`/${movies[0].id}`)
+    }
+  }
 
   return (
     <BrowserRouter>
       <div className="App">
         <Header className="header">
           <h1>LOCinema</h1>
+
           <SearchInput
             handleClickFilterMovies={handleClickFilterMovies}
             search={search}
             handleSetSearchValue={handleSetSearchValue}
+            handlePressKeyFilterMovies={handlePressKeyFilterMovies}
           />
         </Header>
         <Content className="content">
           <Routes>
-            <Route />
+            <Route path="/" element={<MoviesList movies={movies} />} />
+            <Route path="/:id" element={<MovieItem movies={movies} />} />
           </Routes>
-          <MoviesList movies={movies} />
         </Content>
       </div>
     </BrowserRouter>

@@ -1,0 +1,40 @@
+.button_return {
+  font-weight: 200;
+  font-size: 30px;
+  color: rgb(173, 215, 178);
+  padding: 0 10px;
+  border-radius: 20px;
+  background-color: rgb(11, 10, 10, 0.59);
+}
+.itemContent__movieImg {
+  max-width: 150px;
+  max-height: 200px;
+}
+h2 {
+  font-size: 30px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 700px;
+  padding: 30px;
+}
+.itemContent {
+  background-color: rgb(11, 10, 10, 0.7);
+  display: flex;
+  padding: 10px;
+  gap: 10px;
+}
+
+.itemContent__description {
+  text-align: start;
+  font-size: 2vw;
+}
+.headOfMovieCard {
+  display: flex;
+  gap: 15px;
+}

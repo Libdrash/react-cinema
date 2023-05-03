@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
 import React from 'react'
+import { NavLink } from 'react-router-dom'
 import styles from './MoviesList.module.css'
 
 function MoviesList(props) {
@@ -7,11 +8,13 @@ function MoviesList(props) {
   const renderMovies = () =>
     movies.map((movie) => (
       <div className={styles.afisha__item} key={movie.id}>
-        <img
-          className={styles.afisha__item__image}
-          src={movie.img}
-          alt={movie.name}
-        />
+        <NavLink to={`/${movie.id}`}>
+          <img
+            className={styles.afisha__item__image}
+            src={movie.img}
+            alt={movie.name}
+          />{' '}
+        </NavLink>
         <h3>{movie.name}</h3>
         <p className={styles.afisha__item__price} type="button">
           {movie.price} руб.
@@ -28,6 +31,7 @@ MoviesList.propTypes = {
       img: PropTypes.string,
       name: PropTypes.string,
       seats: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.number)),
+      description: PropTypes.string,
     })
   ).isRequired,
 }

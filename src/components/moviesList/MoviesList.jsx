@@ -13,8 +13,9 @@ function MoviesList(props) {
             className={styles.afisha__item__image}
             src={movie.img}
             alt={movie.name}
-          />{' '}
+          />
         </NavLink>
+
         <h3>{movie.name}</h3>
         <p className={styles.afisha__item__price} type="button">
           {movie.price} руб.

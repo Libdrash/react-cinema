@@ -4,16 +4,25 @@ import styles from './MovieSeats.module.css'
 
 function MovieSeats(props) {
   const { seats } = props
+  const handleClickSeatFreeToSelected = (event) => {
+    if (event.target.classList.contains(`free`)) {
+      event.target.classList.toggle(`${styles.selectedSeat}`)
+    }
+  }
+
   const renderSeats = () =>
     seats.map((row) => (
       <div className={styles.seatsRow} key={Math.random()}>
         {row.map((seat) => (
-          <div
+          <button
+            type="button"
+            aria-label="Seat"
+            onClick={handleClickSeatFreeToSelected}
             key={Math.random()}
             className={
               seat
-                ? `"seat" ${styles.occupiedSeat}`
-                : `"seat" ${styles.freeSeat}`
+                ? `seat ${styles.occupiedSeat}`
+                : `seat ${styles.freeSeat} free`
             }
           />
         ))}

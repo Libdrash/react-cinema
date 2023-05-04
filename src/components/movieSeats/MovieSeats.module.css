@@ -30,7 +30,7 @@
   background-color: #000;
 }
 .selected {
-  background-color: aliceblue;
+  background-color: #fff;
   color: rgb(11, 65, 31);
 }
 
@@ -51,6 +51,10 @@
   box-shadow: 2px 2px 2px 1px rgba(255, 255, 255);
   margin: 0 auto;
 }
+.selectedSeat {
+  background-color: #fff;
+}
+
 .seatsList {
   background-color: rgb(11, 10, 10, 0.7);
   padding: 15px;

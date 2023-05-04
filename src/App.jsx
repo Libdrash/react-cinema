@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Layout } from 'antd'
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Route, Routes } from 'react-router-dom'
 import axios from 'axios'
 import masterKey from './master-key'
 import MoviesList from './components/moviesList/MoviesList'
@@ -52,28 +52,26 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
-      <div className="App">
-        <Header className="header">
-          <NavLink onClick={updateMovies} to="/">
-            <h1>LOCinema</h1>
-          </NavLink>
-
-          <SearchInput
-            handleClickFilterMovies={handleClickFilterMovies}
-            search={search}
-            handleSetSearchValue={handleSetSearchValue}
-            handlePressKeyFilterMovies={handlePressKeyFilterMovies}
-          />
-        </Header>
-        <Content className="content">
-          <Routes>
-            <Route path="/" element={<MoviesList movies={movies} />} />
-            <Route path="/:id" element={<MovieItem movies={movies} />} />
-          </Routes>
-        </Content>
-      </div>
-    </BrowserRouter>
+    <div className="App">
+      <Header className="header">
+        <NavLink onClick={updateMovies} to="/">
+          <h1>LOCinema</h1>
+        </NavLink>
+        <SearchInput
+          handleClickFilterMovies={handleClickFilterMovies}
+          search={search}
+          handleSetSearchValue={handleSetSearchValue}
+          handlePressKeyFilterMovies={handlePressKeyFilterMovies}
+        />
+      </Header>
+      <Content className="content">
+        <Routes>
+          <Route path="/" element={<MoviesList movies={movies} />} />
+          <Route path="/:id" element={<MovieItem movies={movies} />} />
+          <Route path="*" element={<MoviesList movies={movies} />} />
+        </Routes>
+      </Content>
+    </div>
   )
 }
 

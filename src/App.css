@@ -4,10 +4,7 @@ body {
   background: url('https://catherineasquithgallery.com/uploads/posts/2023-02/1676578602_catherineasquithgallery-com-p-krasivii-izumrudnii-fon-184.jpg')
     no-repeat top;
 }
-/* ::-webkit-scrollbar {
-  background-color: #000;
-  color: #01551a;
-} */
+
 .App {
   text-align: center;
   display: flex;
@@ -15,7 +12,7 @@ body {
   color: #dddddd;
 }
 
-h1 {
+.App h1 {
   margin: 0;
   font-weight: 100;
   font-size: 40px;
@@ -23,11 +20,11 @@ h1 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-h3 {
+.App h3 {
   font-size: 20px;
 }
 
-.header {
+.App .header {
   text-align: center;
   color: #000;
   background-color: #fff;
@@ -41,7 +38,7 @@ h3 {
   z-index: 10;
   padding-bottom: 10px;
 }
-.content {
+.App .content {
   justify-content: center;
   display: flex;
   max-height: 700px;

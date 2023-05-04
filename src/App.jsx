@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Layout } from 'antd'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
 import axios from 'axios'
 import masterKey from './master-key'
 import MoviesList from './components/moviesList/MoviesList'
@@ -30,28 +30,34 @@ function App() {
         })
   }, [search, movies.length])
 
-  // const navigate = useNavigate()
-
-  const handleSetSearchValue = (event) => setSearch(event.target.value)
+  const handleSetSearchValue = (event) => {
+    setSearch(event.target.value)
+  }
   const handleClickFilterMovies = () => {
     const filteredMovies = movies.filter((movie) =>
       movie.name.toLowerCase().includes(search.toLowerCase())
     )
     setMovies(filteredMovies)
   }
+
   const handlePressKeyFilterMovies = () => {
     if (movies.length === 1) {
-      window.history.pushState('', '', `/${movies[0].id}`)
-      // navigate('/:id')
-      // navigate(`/${movies[0].id}`)
+      const foundLink = document.querySelector('a')
+      foundLink.click()
     }
+  }
+  const updateMovies = () => {
+    movies.length = 0
+    setSearch('')
   }
 
   return (
     <BrowserRouter>
       <div className="App">
         <Header className="header">
-          <h1>LOCinema</h1>
+          <NavLink onClick={updateMovies} to="/">
+            <h1>LOCinema</h1>
+          </NavLink>
 
           <SearchInput
             handleClickFilterMovies={handleClickFilterMovies}

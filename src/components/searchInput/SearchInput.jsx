@@ -9,8 +9,8 @@ function SearchInput(props) {
     handleClickFilterMovies,
     handlePressKeyFilterMovies,
   } = props
-  const handlePressKeyButtonAndInput = (e) => {
-    if (e.keyCode === 13) {
+  const handlePressKeyButtonAndInput = (event) => {
+    if (event.keyCode === 13) {
       handlePressKeyFilterMovies()
     }
   }

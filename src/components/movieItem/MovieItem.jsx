@@ -29,7 +29,7 @@ function MovieItem(props) {
           {foundMovie.description}
         </p>
       </div>
-      <MovieSeats />
+      <MovieSeats seats={foundMovie.seats} />
     </div>
   )
 }

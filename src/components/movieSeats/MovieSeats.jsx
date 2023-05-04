@@ -1,16 +1,38 @@
 import React from 'react'
+import { PropTypes } from 'prop-types'
 import styles from './MovieSeats.module.css'
 
-function MovieSeats() {
+function MovieSeats(props) {
+  const { seats } = props
+  const renderSeats = () =>
+    seats.map((row) => (
+      <div className={styles.seatsRow} key={Math.random()}>
+        {row.map((seat) => (
+          <div
+            key={Math.random()}
+            className={
+              seat
+                ? `"seat" ${styles.occupiedSeat}`
+                : `"seat" ${styles.freeSeat}`
+            }
+          />
+        ))}
+      </div>
+    ))
+
   return (
     <div className={styles.seats}>
-      <h3 className={styles.head}>Seats</h3>
+      <h3 className={styles.head}>Места</h3>
       <div className={styles.exampleSeats}>
-        <div className="selected">Selected</div>
-        <div className="free">Free</div>
-        <div className="occupied">Occupied</div>
+        <div className={styles.selected}>Выбрано</div>
+        <div className={styles.free}>Свободно</div>
+        <div className={styles.occupied}>Занято</div>
       </div>
+      <div className={styles.seatsList}>{renderSeats()}</div>
     </div>
   )
+}
+MovieSeats.propTypes = {
+  seats: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.number)).isRequired,
 }
 export default MovieSeats

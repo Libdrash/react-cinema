@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Layout } from 'antd'
-import { NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import masterKey from './master-key'
 import MoviesList from './components/moviesList/MoviesList'
@@ -13,6 +13,7 @@ function App() {
   const [movies, setMovies] = useState([])
   const { Header, Content } = Layout
   const [search, setSearch] = useState('')
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (movies.length === 0 || search === '')
@@ -42,8 +43,7 @@ function App() {
 
   const handlePressKeyFilterMovies = () => {
     if (movies.length === 1) {
-      const foundLink = document.querySelector('a')
-      foundLink.click()
+      navigate(`/${movies[0].id}`)
     }
   }
   const updateMovies = () => {

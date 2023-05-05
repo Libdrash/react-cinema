@@ -1,4 +1,5 @@
 import React from 'react'
+import { Spin } from 'antd'
 import { useParams, NavLink } from 'react-router-dom'
 import { PropTypes } from 'prop-types'
 import styles from './MovieItem.module.css'
@@ -8,6 +9,10 @@ function MovieItem(props) {
   const { movies } = props
   const { id } = useParams()
   const foundMovie = movies.find((movie) => movie.id === +id)
+
+  if (!foundMovie) {
+    return <Spin />
+  }
 
   return (
     <div className={styles.container}>

@@ -64,3 +64,6 @@
   margin-bottom: 20px;
   justify-content: center;
 }
+.payButton_disabled {
+  display: none;
+}

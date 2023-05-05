@@ -1,12 +1,20 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { PropTypes } from 'prop-types'
 import styles from './MovieSeats.module.css'
 
 function MovieSeats(props) {
   const { seats } = props
+  const [selectedSeat, setSelectedSeat] = useState(false)
+
   const handleClickSeatFreeToSelected = (event) => {
     if (event.target.classList.contains(`free`)) {
       event.target.classList.toggle(`${styles.selectedSeat}`)
+    }
+    const selectedSeats = document.querySelectorAll(
+      `.${styles.selectedSeat}`
+    ).length
+    if (selectedSeats !== 0) {
+      setSelectedSeat(true)
     }
   }
 
@@ -38,6 +46,14 @@ function MovieSeats(props) {
         <div className={styles.occupied}>Занято</div>
       </div>
       <div className={styles.seatsList}>{renderSeats()}</div>
+      <button
+        className={
+          selectedSeat ? `${styles.payButton}` : `${styles.payButton_disabled}`
+        }
+        type="button"
+      >
+        Купить
+      </button>
     </div>
   )
 }

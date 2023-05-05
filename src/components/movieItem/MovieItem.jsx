@@ -1,6 +1,9 @@
-import React from 'react'
-import { Spin } from 'antd'
-import { useParams, NavLink } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Modal, Spin } from 'antd'
+// import CountryPhoneInput, { ConfigProvider } from 'antd-country-phone-input'
+// import ru from 'world_countries_lists/data/countries/ru/world.json'
+import MaskedInput from 'react-maskedinput'
+import { useParams, NavLink, useNavigate } from 'react-router-dom'
 import { PropTypes } from 'prop-types'
 import styles from './MovieItem.module.css'
 import MovieSeats from '../movieSeats/MovieSeats'
@@ -8,7 +11,22 @@ import MovieSeats from '../movieSeats/MovieSeats'
 function MovieItem(props) {
   const { movies } = props
   const { id } = useParams()
-  const foundMovie = movies.find((movie) => movie.id === +id)
+  const navigate = useNavigate()
+  const foundMovie = movies.find((movie) => movie.id === Number(id))
+  const [modalVisibility, setModalVisibility] = useState(false)
+  // const [valuePhoneInput, setValuePhoneInput] = useState('')
+  const handleOpenModal = () => {
+    setModalVisibility(true)
+  }
+  const handleCancelModal = () => {
+    setModalVisibility(false)
+  }
+  const handleOkModal = () => {
+    navigate('/')
+  }
+  // const handleOnChangeModalInput = (e) => {
+  //   console.log(e)
+  // }
 
   if (!foundMovie) {
     return <Spin />
@@ -34,7 +52,25 @@ function MovieItem(props) {
           {foundMovie.description}
         </p>
       </div>
-      <MovieSeats seats={foundMovie.seats} />
+      <MovieSeats handleOpenModal={handleOpenModal} seats={foundMovie.seats} />
+      <Modal
+        onOk={handleOkModal}
+        onCancel={handleCancelModal}
+        open={modalVisibility}
+      >
+        {/* <ConfigProvider locale={ru}>
+          <CountryPhoneInput onChange={handleOnChangeModalInput} />
+        </ConfigProvider> */}
+
+        <MaskedInput
+          mask="+7 (111) 111-11-11"
+          name="phoneNumber"
+          placeholder="Введите номер..."
+          className={styles.phoneInput}
+          // value={value}
+          // onChange={handleOnChangeModalInput}
+        />
+      </Modal>
     </div>
   )
 }

@@ -3,6 +3,8 @@ body {
   background-color: #000;
   background: url('https://catherineasquithgallery.com/uploads/posts/2023-02/1676578602_catherineasquithgallery-com-p-krasivii-izumrudnii-fon-184.jpg')
     no-repeat top;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 .App {
@@ -25,7 +27,6 @@ body {
 }
 
 .App .header {
-  text-align: center;
   color: #000;
   background-color: #fff;
   display: flex;
@@ -36,11 +37,10 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding-bottom: 10px;
+  width: 100%;
+  padding-inline: 0;
 }
 .App .content {
   justify-content: center;
   display: flex;
-  max-height: 700px;
-  overflow-y: scroll;
 }

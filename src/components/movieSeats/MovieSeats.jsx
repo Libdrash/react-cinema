@@ -3,7 +3,7 @@ import { PropTypes } from 'prop-types'
 import styles from './MovieSeats.module.css'
 
 function MovieSeats(props) {
-  const { seats } = props
+  const { seats, handleOpenModal } = props
   const [selectedSeat, setSelectedSeat] = useState(false)
 
   const handleClickSeatFreeToSelected = (event) => {
@@ -47,6 +47,7 @@ function MovieSeats(props) {
       </div>
       <div className={styles.seatsList}>{renderSeats()}</div>
       <button
+        onClick={handleOpenModal}
         className={
           selectedSeat ? `${styles.payButton}` : `${styles.payButton_disabled}`
         }
@@ -59,5 +60,6 @@ function MovieSeats(props) {
 }
 MovieSeats.propTypes = {
   seats: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.number)).isRequired,
+  handleOpenModal: PropTypes.func.isRequired,
 }
 export default MovieSeats

@@ -38,3 +38,6 @@
   display: flex;
   gap: 15px;
 }
+.phoneInput {
+  min-width: 150px;
+}

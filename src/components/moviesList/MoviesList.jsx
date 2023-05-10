@@ -1,10 +1,12 @@
 import PropTypes from 'prop-types'
 import React from 'react'
+import { Spin } from 'antd'
 import { NavLink } from 'react-router-dom'
 import styles from './MoviesList.module.css'
 
 function MoviesList(props) {
   const { movies } = props
+
   const renderMovies = () =>
     movies.map((movie) => (
       <div className={styles.afisha__item} key={movie.id}>
@@ -22,6 +24,9 @@ function MoviesList(props) {
         </p>
       </div>
     ))
+  if (movies.length === 0) {
+    return <Spin />
+  }
 
   return <div className={styles.afisha}>{renderMovies()}</div>
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Layout } from 'antd'
+import { Layout, message } from 'antd'
 import { NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import masterKey from './master-key'
@@ -14,6 +14,17 @@ function App() {
   const { Header, Content } = Layout
   const [search, setSearch] = useState('')
   const navigate = useNavigate()
+  const [messageApi, contextHolder] = message.useMessage()
+  const successComparison = () =>
+    messageApi.open({
+      type: 'success',
+      content: 'Успешно!',
+    })
+  const errorComparison = () =>
+    messageApi.open({
+      type: 'error',
+      content: 'Ошибка',
+    })
 
   useEffect(() => {
     if (movies.length === 0 || search === '')
@@ -44,6 +55,8 @@ function App() {
   const handlePressKeyFilterMovies = () => {
     if (movies.length === 1) {
       navigate(`/${movies[0].id}`)
+      movies.length = 0
+      setSearch('')
     }
   }
   const updateMovies = () => {
@@ -65,9 +78,19 @@ function App() {
         />
       </Header>
       <Content className="content">
+        {contextHolder}
         <Routes>
           <Route path="/" element={<MoviesList movies={movies} />} />
-          <Route path="/:id" element={<MovieItem movies={movies} />} />
+          <Route
+            path="/:id"
+            element={
+              <MovieItem
+                movies={movies}
+                error={errorComparison}
+                success={successComparison}
+              />
+            }
+          />
           <Route path="*" element={<MoviesList movies={movies} />} />
         </Routes>
       </Content>

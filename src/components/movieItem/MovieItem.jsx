@@ -1,7 +1,5 @@
 import React, { useState } from 'react'
-import { Modal, Spin } from 'antd'
-// import CountryPhoneInput, { ConfigProvider } from 'antd-country-phone-input'
-// import ru from 'world_countries_lists/data/countries/ru/world.json'
+import { Modal, Spin, Button } from 'antd'
 import MaskedInput from 'react-maskedinput'
 import { useParams, NavLink, useNavigate } from 'react-router-dom'
 import { PropTypes } from 'prop-types'
@@ -9,12 +7,14 @@ import styles from './MovieItem.module.css'
 import MovieSeats from '../movieSeats/MovieSeats'
 
 function MovieItem(props) {
-  const { movies } = props
+  const { movies, success, error } = props
   const { id } = useParams()
   const navigate = useNavigate()
+  const [comparison, setComparison] = useState(false)
   const foundMovie = movies.find((movie) => movie.id === Number(id))
   const [modalVisibility, setModalVisibility] = useState(false)
-  // const [valuePhoneInput, setValuePhoneInput] = useState('')
+  const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
+
   const handleOpenModal = () => {
     setModalVisibility(true)
   }
@@ -22,11 +22,37 @@ function MovieItem(props) {
     setModalVisibility(false)
   }
   const handleOkModal = () => {
-    navigate('/')
+    if (comparison) {
+      movies.length = 0
+      navigate('/')
+      success()
+    } else {
+      navigate(`/${id}`)
+      error()
+    }
   }
-  // const handleOnChangeModalInput = (e) => {
-  //   console.log(e)
-  // }
+  const handleOnChangeModalInput = (e) => {
+    if (!e.target.value.includes('_')) {
+      setModalCodeButtonDisabled(false)
+    } else {
+      setModalCodeButtonDisabled(true)
+    }
+  }
+  const handleClickModalButtonFetch = () => {
+    localStorage.setItem(
+      'key',
+      Math.floor(Math.random() * (9999 - 1111) + 1111)
+    )
+  }
+
+  const handleBlurModalInputCode = (e) => {
+    const code = JSON.parse(localStorage.getItem('key'))
+    if (Number(e.target.value) === code) {
+      setComparison(true)
+    } else {
+      setComparison(false)
+    }
+  }
 
   if (!foundMovie) {
     return <Spin />
@@ -53,23 +79,27 @@ function MovieItem(props) {
         </p>
       </div>
       <MovieSeats handleOpenModal={handleOpenModal} seats={foundMovie.seats} />
+
       <Modal
+        className={styles.modal}
         onOk={handleOkModal}
         onCancel={handleCancelModal}
         open={modalVisibility}
       >
-        {/* <ConfigProvider locale={ru}>
-          <CountryPhoneInput onChange={handleOnChangeModalInput} />
-        </ConfigProvider> */}
-
         <MaskedInput
           mask="+7 (111) 111-11-11"
           name="phoneNumber"
           placeholder="Введите номер..."
           className={styles.phoneInput}
-          // value={value}
-          // onChange={handleOnChangeModalInput}
+          onChange={handleOnChangeModalInput}
         />
+        <Button
+          onClick={handleClickModalButtonFetch}
+          disabled={modalCodeButtonDisabled}
+        >
+          Получить код
+        </Button>
+        <input onBlur={handleBlurModalInputCode} placeholder="Введите код" />
       </Modal>
     </div>
   )
@@ -85,6 +115,8 @@ MovieItem.propTypes = {
       description: PropTypes.string,
     })
   ).isRequired,
+  success: PropTypes.func.isRequired,
+  error: PropTypes.func.isRequired,
 }
 
 export default MovieItem

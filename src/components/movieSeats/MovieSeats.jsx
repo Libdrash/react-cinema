@@ -1,36 +1,38 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { PropTypes } from 'prop-types'
 import styles from './MovieSeats.module.css'
 
 function MovieSeats(props) {
   const { seats, handleOpenModal } = props
-  const [selectedSeat, setSelectedSeat] = useState(false)
-
+  // const [selectedSeats, setSelectedSeats] = useState([])
+  // let isSelected
   const handleClickSeatFreeToSelected = (event) => {
-    if (event.target.classList.contains(`free`)) {
-      event.target.classList.toggle(`${styles.selectedSeat}`)
+    if (event.target.classList.contains('free')) {
+      event.target.classList.toggle(styles.selectedSeat)
     }
-    const selectedSeats = document.querySelectorAll(
-      `.${styles.selectedSeat}`
-    ).length
-    if (selectedSeats !== 0) {
-      setSelectedSeat(true)
-    }
+    // isSelected = event.target.classList.contains(styles.selectedSeat)
+    // console.log(isSelected)
+    // if (isSelected) {
+    //   setSelectedSeats([...selectedSeats, event.target.id])
+    // } else {
+    //   setSelectedSeats(
+    //     selectedSeats.filter((seat) => seat.id !== event.target.id)
+    //   )
+    // }
   }
-
+  // console.log(selectedSeats)
   const renderSeats = () =>
     seats.map((row) => (
       <div className={styles.seatsRow} key={Math.random()}>
         {row.map((seat) => (
           <button
+            id={Math.floor(Math.random() * (999 - 111) + 111)}
             type="button"
             aria-label="Seat"
             onClick={handleClickSeatFreeToSelected}
             key={Math.random()}
             className={
-              seat
-                ? `seat ${styles.occupiedSeat}`
-                : `seat ${styles.freeSeat} free`
+              seat ? `${styles.occupiedSeat}` : `free ${styles.freeSeat}`
             }
           />
         ))}
@@ -48,9 +50,7 @@ function MovieSeats(props) {
       <div className={styles.seatsList}>{renderSeats()}</div>
       <button
         onClick={handleOpenModal}
-        className={
-          selectedSeat ? `${styles.payButton}` : `${styles.payButton_disabled}`
-        }
+        // className={selectedSeat ? `${styles.payButton}` : `hidden`}
         type="button"
       >
         Купить

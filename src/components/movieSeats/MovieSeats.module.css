@@ -69,3 +69,11 @@
   padding: 15px;
   align-self: center;
 }
+.seatRow {
+  display: flex;
+  gap: 30px;
+  justify-content: space-around;
+}
+.seat {
+  background-color: red;
+}

@@ -1,20 +1,24 @@
 import React, { useEffect, useState } from 'react'
 import { Layout, message } from 'antd'
 import { NavLink, Route, Routes, useNavigate } from 'react-router-dom'
-import axios from 'axios'
-import masterKey from './master-key'
+import useFetching from './hooks/useFetchingMovies'
 import MoviesList from './components/moviesList/MoviesList'
 import SearchInput from './components/searchInput/SearchInput'
 import MovieItem from './components/movieItem/MovieItem'
 import './App.css'
 
 function App() {
-  const url = 'https://api.jsonbin.io/v3/b/644938638e4aa6225e916a53/latest'
+  const { dataMovies } = useFetching()
   const [movies, setMovies] = useState([])
   const { Header, Content } = Layout
   const [search, setSearch] = useState('')
   const navigate = useNavigate()
   const [messageApi, contextHolder] = message.useMessage()
+
+  useEffect(() => {
+    if (movies.length === 0 || search === '') setMovies(dataMovies)
+  }, [dataMovies, movies.length, search])
+
   const successComparison = () =>
     messageApi.open({
       type: 'success',
@@ -25,22 +29,6 @@ function App() {
       type: 'error',
       content: 'Ошибка',
     })
-
-  useEffect(() => {
-    if (movies.length === 0 || search === '')
-      axios
-        .get(url, {
-          headers: {
-            'X-Master-Key': masterKey,
-          },
-        })
-        .then((response) => {
-          setMovies(response.data.record.record.movies)
-        })
-        .catch((error) => {
-          throw ('Oh, No!', error)
-        })
-  }, [search, movies.length])
 
   const handleSetSearchValue = (event) => {
     setSearch(event.target.value)
@@ -61,6 +49,7 @@ function App() {
   }
   const updateMovies = () => {
     movies.length = 0
+    navigate('/')
     setSearch('')
   }
 

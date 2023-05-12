@@ -3,15 +3,16 @@ import { Modal, Spin, Button } from 'antd'
 import MaskedInput from 'react-maskedinput'
 import { useParams, NavLink, useNavigate } from 'react-router-dom'
 import { PropTypes } from 'prop-types'
+import useFetching from '../../hooks/useFetchingMovies'
 import styles from './MovieItem.module.css'
 import MovieSeats from '../movieSeats/MovieSeats'
 
 function MovieItem(props) {
-  const { movies, success, error } = props
   const { id } = useParams()
+  const { movie } = useFetching(id)
+  const { movies, success, error } = props
   const navigate = useNavigate()
   const [comparison, setComparison] = useState(false)
-  const foundMovie = movies.find((movie) => movie.id === Number(id))
   const [modalVisibility, setModalVisibility] = useState(false)
   const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
 
@@ -54,10 +55,10 @@ function MovieItem(props) {
     }
   }
 
-  if (!foundMovie) {
+  if (!movie) {
     return <Spin />
   }
-
+  // console.log(movie)
   return (
     <div className={styles.container}>
       <div className={styles.headOfMovieCard}>
@@ -66,19 +67,17 @@ function MovieItem(props) {
             &lArr;
           </button>
         </NavLink>
-        <h2>{foundMovie.name}</h2>
+        <h2>{movie.name}</h2>
       </div>
       <div className={styles.itemContent}>
         <img
           className={styles.itemContent__movieImg}
-          src={foundMovie.img}
-          alt={foundMovie.name}
+          src={movie.img}
+          alt={movie.name}
         />
-        <p className={styles.itemContent__description}>
-          {foundMovie.description}
-        </p>
+        <p className={styles.itemContent__description}>{movie.description}</p>
       </div>
-      <MovieSeats handleOpenModal={handleOpenModal} seats={foundMovie.seats} />
+      <MovieSeats handleOpenModal={handleOpenModal} seats={movie.seats} />
 
       <Modal
         className={styles.modal}

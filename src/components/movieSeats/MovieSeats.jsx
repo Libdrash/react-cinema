@@ -13,76 +13,30 @@ function MovieSeats(props) {
       setSelectedSeats([...selectedSeats, seat])
     }
   }
-  const getSeatClassname = (seat) => {
-    const [row, col] = seat.split('-').map(Number)
-    // console.log('row', row)
-    // console.log('col', col)
 
-    // return `${styles.seat}
-    // ${seats[row][col] ? `${styles.occupiedSeat}` : `${styles.freeSeat}`}
-    // ${isSelected(seat) ? `${styles.selectedSeat}` : ''}`
-
-    // console.log('isSelected(seat)', isSelected(seat))
-
-    if (isSelected(seat)) return styles.selectedSeat
-    return seats[row][col] ? styles.occupiedSeat : styles.freeSeat
-  }
-
-  // useEffect(() => {
-  // console.log(selectedSeats)
-  // }, [selectedSeats])
-  // let isSelected
-  // const handleClickSeatFreeToSelected = (event) => {
-  //   if (event.target.classList.contains('free')) {
-  //     event.target.classList.toggle(styles.selectedSeat)
-  //   }
-  // isSelected = event.target.classList.contains(styles.selectedSeat)
-  // console.log(isSelected)
-  // if (isSelected) {
-  //   setSelectedSeats([...selectedSeats, event.target.id])
-  // } else {
-  //   setSelectedSeats(
-  //     selectedSeats.filter((seat) => seat.id !== event.target.id)
-  //   )
-  // }
-
-  // console.log(selectedSeats)
-  // const renderSeats = () =>
-  //   seats.map((row) => (
-  //     <div className={styles.seatsRow} key={Math.random()}>
-  //       {row.map((seat) => (
-  //         <button
-  //           id={Math.floor(Math.random() * (999 - 111) + 111)}
-  //           type="button"
-  //           aria-label="Seat"
-  //           onClick={handleClickSeatFreeToSelected}
-  //           key={Math.random()}
-  //           className={
-  //             seat ? `${styles.occupiedSeat}` : `free ${styles.freeSeat}`
-  //           }
-  //         />
-  //       ))}
-  //     </div>
-  //   ))
   const renderSeats = () => (
     <div className={styles.seats}>
       {seats.map((row, rowIndex) => (
-          <div key={Math.random()} className={styles.seatRow}>
-            {row.map((seatValue, seatIndex) => {
-              const seat = `${rowIndex}-${seatIndex}`
-              return (
-                <button
-                  type="button"
-                  key={seat}
-                  onClick={() => toggleSeat(seat)}
-                  className={` ${getSeatClassname(seat)}`}
-                >
-                  {seatValue}
-                </button>
-              )
-            })}
-          </div>
-        ))}
+        <div key={Math.random()} className={styles.seatRow}>
+          {row.map((seatValue, seatIndex) => {
+            const seat = `${rowIndex}-${seatIndex}`
+            return (
+              <button
+                data-selected={isSelected(seat)}
+                data-occupied={seatValue}
+                data-free={seatValue}
+                type="button"
+                key={seat}
+                disabled={seatValue}
+                onClick={() => toggleSeat(seat)}
+                className={styles.seat}
+              >
+                {seatValue}
+              </button>
+            )
+          })}
+        </div>
+      ))}
     </div>
   )
 
@@ -97,8 +51,9 @@ function MovieSeats(props) {
       <div className={styles.seatsList}>{renderSeats()}</div>
       <button
         onClick={handleOpenModal}
-        // className={selectedSeat ? `${styles.payButton}` : `hidden`}
+        hidden={!selectedSeats.length}
         type="button"
+        className={styles.payButton}
       >
         Купить
       </button>

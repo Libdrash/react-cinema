@@ -24,7 +24,7 @@ function MoviesList(props) {
         </p>
       </div>
     ))
-  if (movies.length === 0) {
+  if (movies?.length === 0) {
     return <Spin />
   }
 

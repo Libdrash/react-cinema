@@ -3,6 +3,7 @@ import { Modal, Spin, Button } from 'antd'
 import MaskedInput from 'react-maskedinput'
 import { useParams, NavLink, useNavigate } from 'react-router-dom'
 import { PropTypes } from 'prop-types'
+// import useEditMovieSeats from '../../hooks/useEditMovieSeats'
 import useFetching from '../../hooks/useFetchingMovies'
 import styles from './MovieItem.module.css'
 import MovieSeats from '../movieSeats/MovieSeats'
@@ -10,6 +11,7 @@ import MovieSeats from '../movieSeats/MovieSeats'
 function MovieItem(props) {
   const { id } = useParams()
   const { movie } = useFetching(id)
+  // useEditMovieSeats()
   const { movies, success, error } = props
   const navigate = useNavigate()
   const [comparison, setComparison] = useState(false)
@@ -24,8 +26,8 @@ function MovieItem(props) {
   }
   const handleOkModal = () => {
     if (comparison) {
-      movies.length = 0
       navigate('/')
+      movies.length = 0
       success()
     } else {
       navigate(`/${id}`)
@@ -58,7 +60,7 @@ function MovieItem(props) {
   if (!movie) {
     return <Spin />
   }
-  // console.log(movie)
+
   return (
     <div className={styles.container}>
       <div className={styles.headOfMovieCard}>

@@ -4,7 +4,10 @@ import styles from './MovieSeats.module.css'
 
 function MovieSeats(props) {
   const { seats, handleOpenModal } = props
+
   const [selectedSeats, setSelectedSeats] = useState([])
+
+  // console.log(selectedSeats)
   const isSelected = (seat) => selectedSeats.includes(seat)
   const toggleSeat = (seat) => {
     if (isSelected(seat)) {

@@ -19,14 +19,13 @@
 //       price: 200,
 //     },
 //   ]
-//   //   const [movie, setMovie] = useState(null)
+//   const [movie, setMovie] = useState(null)
 
-//   const url =
-//     'https://api.jsonbin.io/v3/b/644938638e4aa6225e916a53/record/record/movies'
+//   const url = 'https://api.jsonbin.io/v3/b/644938638e4aa6225e916a53'
 
 //   const mutateSeatsMovie = () => {
 //     axios
-//       .patch(
+//       .put(
 //         url,
 //         {
 //           movies: newMovies,
@@ -34,6 +33,7 @@
 //         {
 //           headers: {
 //             'X-Master-Key': masterKey,
+//             'Content-Type': 'application/json',
 //           },
 //         }
 //       )
@@ -53,8 +53,8 @@
 //     const foundMovie = dataMovies.find((item) => item.id === Number(id))
 //     setMovie(foundMovie)
 //   }, [dataMovies, id])
-//   console.log(dataMovies)
-//   return { dataMovies, movie }
+
+//   //   return { dataMovies, movie }
 
 //   return { dataMovies }
 // }

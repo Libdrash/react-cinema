@@ -11,12 +11,14 @@ import MovieSeats from '../movieSeats/MovieSeats'
 function MovieItem(props) {
   const { id } = useParams()
   const { movie } = useFetching(id)
-  // useEditMovieSeats()
   const { movies, success, error } = props
   const navigate = useNavigate()
   const [comparison, setComparison] = useState(false)
   const [modalVisibility, setModalVisibility] = useState(false)
   const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
+
+  // const newMovie = JSON.parse(localStorage.getItem('newMovie'))
+  // console.log(newMovie.seats)
 
   const handleOpenModal = () => {
     setModalVisibility(true)
@@ -26,6 +28,8 @@ function MovieItem(props) {
   }
   const handleOkModal = () => {
     if (comparison) {
+      // editMovieSeats(id, newSeats)
+
       navigate('/')
       movies.length = 0
       success()
@@ -34,6 +38,9 @@ function MovieItem(props) {
       error()
     }
   }
+  // const editMovieSeats = (id, newSeats) => {
+
+  // }
   const handleOnChangeModalInput = (e) => {
     if (!e.target.value.includes('_')) {
       setModalCodeButtonDisabled(false)

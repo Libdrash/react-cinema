@@ -1,21 +1,17 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
-import masterKey from '../master-key'
+// import masterKey from '../master-key'
 
 const useFetching = (id) => {
   const [dataMovies, setMovies] = useState([])
   const [movie, setMovie] = useState(null)
-  const url = 'https://api.jsonbin.io/v3/b/644938638e4aa6225e916a53/latest'
+  const url = 'http://192.168.10.212:4000/movies'
 
   const fetchMovies = () => {
     axios
-      .get(url, {
-        headers: {
-          'X-Master-Key': masterKey,
-        },
-      })
+      .get(url)
       .then((response) => {
-        setMovies(response.data.record.record.movies)
+        setMovies(response.data)
       })
       .catch((error) => {
         throw ('Oh, No!', error)
@@ -30,6 +26,7 @@ const useFetching = (id) => {
     const foundMovie = dataMovies.find((item) => item.id === Number(id))
     setMovie(foundMovie)
   }, [dataMovies, id])
+  // localStorage.setItem('newMovie', JSON.stringify(movie))
 
   return { dataMovies, movie }
 }

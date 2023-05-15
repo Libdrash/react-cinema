@@ -16,9 +16,20 @@ function MovieItem(props) {
   const [modalVisibility, setModalVisibility] = useState(false)
   const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
   const navigate = useNavigate()
+  // const [newSeats, setNewSeats] = useState([])
+
+  // useEffect(() => {
+  //   if (movie)
+  // console.log(movie.seats)
+  //     setNewSeats(movie.seats)
+  // }, [movie])
 
   const toggleOccupiedSeats = (row, col) => {
+    // const upDatedSeats = [...newSeats]
+    // upDatedSeats[row][col] = 1
     movie.seats[row][col] = 1
+    // console.log(upDatedSeats)
+    // console.log(row, col)
   }
 
   const handleOpenModal = () => {

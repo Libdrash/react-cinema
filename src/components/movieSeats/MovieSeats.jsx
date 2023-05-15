@@ -3,7 +3,7 @@ import { PropTypes } from 'prop-types'
 import styles from './MovieSeats.module.css'
 
 function MovieSeats(props) {
-  const { seats, handleOpenModal } = props
+  const { seats, toggleOccupiedSeats, handleOpenModal } = props
 
   const [selectedSeats, setSelectedSeats] = useState([])
 
@@ -15,6 +15,10 @@ function MovieSeats(props) {
     } else {
       setSelectedSeats([...selectedSeats, seat])
     }
+  }
+  const handleClickSeat = (seat, rowIndex, seatIndex) => {
+    toggleOccupiedSeats(rowIndex, seatIndex)
+    toggleSeat(seat)
   }
 
   const renderSeats = () => (
@@ -31,7 +35,11 @@ function MovieSeats(props) {
                 type="button"
                 key={seat}
                 disabled={seatValue}
-                onClick={() => toggleSeat(seat)}
+                onClick={() => {
+                  handleClickSeat(seat, rowIndex, seatIndex)
+                  // toggleSeat(seat)
+                  // toggleOccupiedSeats(rowIndex, seatIndex)
+                }}
                 className={styles.seat}
               >
                 {seatValue}
@@ -66,5 +74,6 @@ function MovieSeats(props) {
 MovieSeats.propTypes = {
   seats: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.number)).isRequired,
   handleOpenModal: PropTypes.func.isRequired,
+  toggleOccupiedSeats: PropTypes.func.isRequired,
 }
 export default MovieSeats

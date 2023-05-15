@@ -17,15 +17,16 @@ function MovieItem(props) {
   const [modalVisibility, setModalVisibility] = useState(false)
   const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
 
-  // const newMovie = JSON.parse(localStorage.getItem('newMovie'))
-  // console.log(newMovie.seats)
-
   const handleOpenModal = () => {
     setModalVisibility(true)
   }
   const handleCancelModal = () => {
     setModalVisibility(false)
   }
+  const toggleOccupiedSeats = (row, col) => {
+    movie.seats[row][col] = 1
+  }
+
   const handleOkModal = () => {
     if (comparison) {
       // editMovieSeats(id, newSeats)
@@ -86,7 +87,11 @@ function MovieItem(props) {
         />
         <p className={styles.itemContent__description}>{movie.description}</p>
       </div>
-      <MovieSeats handleOpenModal={handleOpenModal} seats={movie.seats} />
+      <MovieSeats
+        toggleOccupiedSeats={toggleOccupiedSeats}
+        handleOpenModal={handleOpenModal}
+        seats={movie.seats}
+      />
 
       <Modal
         className={styles.modal}

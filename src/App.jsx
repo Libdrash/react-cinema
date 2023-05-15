@@ -12,8 +12,8 @@ function App() {
   const [movies, setMovies] = useState([])
   const { Header, Content } = Layout
   const [search, setSearch] = useState('')
-  const navigate = useNavigate()
   const [messageApi, contextHolder] = message.useMessage()
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (movies.length === 0 || search === '') setMovies(dataMovies)
@@ -24,6 +24,7 @@ function App() {
       type: 'success',
       content: 'Успешно!',
     })
+
   const errorComparison = () =>
     messageApi.open({
       type: 'error',
@@ -33,6 +34,7 @@ function App() {
   const handleSetSearchValue = (event) => {
     setSearch(event.target.value)
   }
+
   const handleClickFilterMovies = () => {
     const filteredMovies = movies.filter((movie) =>
       movie.name.toLowerCase().includes(search.toLowerCase())
@@ -47,8 +49,11 @@ function App() {
       setSearch('')
     }
   }
+
   const updateMovies = () => {
-    movies.length = 0
+    if (movies.length === 1) {
+      movies.length = 0
+    }
     navigate('/')
     setSearch('')
   }
@@ -73,11 +78,7 @@ function App() {
           <Route
             path="/:id"
             element={
-              <MovieItem
-                movies={movies}
-                error={errorComparison}
-                success={successComparison}
-              />
+              <MovieItem error={errorComparison} success={successComparison} />
             }
           />
           <Route path="*" element={<MoviesList movies={movies} />} />

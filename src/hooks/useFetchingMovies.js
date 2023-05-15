@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 // import masterKey from '../master-key'
+// комментарии на случай очередной смены сервера
 
 const useFetching = (id) => {
   const [dataMovies, setMovies] = useState([])
   const [movie, setMovie] = useState(null)
-  const url = 'http://192.168.10.212:4000/movies'
+  // const url = 'http://192.168.10.212:4000/movies'
+  const url = 'http://localhost:3000/movies'
 
   const fetchMovies = () => {
     axios
@@ -26,7 +28,6 @@ const useFetching = (id) => {
     const foundMovie = dataMovies.find((item) => item.id === Number(id))
     setMovie(foundMovie)
   }, [dataMovies, id])
-  // localStorage.setItem('newMovie', JSON.stringify(movie))
 
   return { dataMovies, movie }
 }

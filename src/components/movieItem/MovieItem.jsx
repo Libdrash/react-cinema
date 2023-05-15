@@ -1,21 +1,25 @@
 import React, { useState } from 'react'
+import axios from 'axios'
 import { Modal, Spin, Button } from 'antd'
 import MaskedInput from 'react-maskedinput'
 import { useParams, NavLink, useNavigate } from 'react-router-dom'
 import { PropTypes } from 'prop-types'
-// import useEditMovieSeats from '../../hooks/useEditMovieSeats'
 import useFetching from '../../hooks/useFetchingMovies'
 import styles from './MovieItem.module.css'
 import MovieSeats from '../movieSeats/MovieSeats'
 
 function MovieItem(props) {
+  const { success, error } = props
   const { id } = useParams()
   const { movie } = useFetching(id)
-  const { movies, success, error } = props
-  const navigate = useNavigate()
   const [comparison, setComparison] = useState(false)
   const [modalVisibility, setModalVisibility] = useState(false)
   const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
+  const navigate = useNavigate()
+
+  const toggleOccupiedSeats = (row, col) => {
+    movie.seats[row][col] = 1
+  }
 
   const handleOpenModal = () => {
     setModalVisibility(true)
@@ -23,25 +27,18 @@ function MovieItem(props) {
   const handleCancelModal = () => {
     setModalVisibility(false)
   }
-  const toggleOccupiedSeats = (row, col) => {
-    movie.seats[row][col] = 1
-  }
-
   const handleOkModal = () => {
     if (comparison) {
-      // editMovieSeats(id, newSeats)
-
       navigate('/')
-      movies.length = 0
       success()
+      axios.patch(`http://localhost:3000/movies/${id}`, { seats: movie.seats })
+      // .then((response) => console.log(response.data))
     } else {
       navigate(`/${id}`)
       error()
     }
   }
-  // const editMovieSeats = (id, newSeats) => {
 
-  // }
   const handleOnChangeModalInput = (e) => {
     if (!e.target.value.includes('_')) {
       setModalCodeButtonDisabled(false)
@@ -119,15 +116,6 @@ function MovieItem(props) {
 }
 
 MovieItem.propTypes = {
-  movies: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.number,
-      img: PropTypes.string,
-      name: PropTypes.string,
-      seats: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.number)),
-      description: PropTypes.string,
-    })
-  ).isRequired,
   success: PropTypes.func.isRequired,
   error: PropTypes.func.isRequired,
 }

@@ -17,13 +17,13 @@ function MoviesList(props) {
             alt={movie.name}
           />
         </NavLink>
-
         <h3>{movie.name}</h3>
         <p className={styles.afisha__item__price} type="button">
           {movie.price} руб.
         </p>
       </div>
     ))
+
   if (movies?.length === 0) {
     return <Spin />
   }

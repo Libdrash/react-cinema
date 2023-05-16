@@ -64,3 +64,11 @@
 .modal button {
   margin-inline-start: 0px !important;
 }
+.modal button:first-child:hover {
+  color: rgb(5, 98, 22);
+  border-color: rgb(5, 98, 22);
+}
+.getCodeButton:hover {
+  color: rgb(5, 98, 22) !important;
+  border-color: rgb(5, 98, 22) !important;
+}

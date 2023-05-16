@@ -119,6 +119,7 @@ function MovieItem(props) {
         <Button
           onClick={handleClickModalButtonFetch}
           disabled={modalCodeButtonDisabled}
+          className={styles.getCodeButton}
         >
           Получить код
         </Button>

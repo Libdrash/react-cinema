@@ -55,3 +55,10 @@
   padding: 5px;
   margin-top: 30px;
 }
+
+.modal button:last-child {
+  background-color: rgb(5, 98, 22);
+}
+.modal button:last-child:hover {
+  background-color: rgb(5, 98, 22);
+}

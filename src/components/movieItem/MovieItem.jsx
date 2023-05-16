@@ -106,6 +106,8 @@ function MovieItem(props) {
         onOk={handleOkModal}
         onCancel={handleCancelModal}
         open={modalVisibility}
+        cancelText="Отмена"
+        okText="Ок"
       >
         <MaskedInput
           mask="+7 (111) 111-11-11"

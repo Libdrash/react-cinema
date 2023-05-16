@@ -1,10 +1,14 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { PropTypes } from 'prop-types'
 import styles from './MovieSeats.module.css'
 
 function MovieSeats(props) {
   const { seats, toggleOccupiedSeats, handleOpenModal } = props
   const [selectedSeats, setSelectedSeats] = useState([])
+
+  useEffect(() => {
+    toggleOccupiedSeats(selectedSeats)
+  }, [selectedSeats, toggleOccupiedSeats])
 
   const isSelected = (seat) => selectedSeats.includes(seat)
 
@@ -14,11 +18,6 @@ function MovieSeats(props) {
     } else {
       setSelectedSeats([...selectedSeats, seat])
     }
-  }
-
-  const handleClickSeat = (seat, rowIndex, seatIndex) => {
-    toggleOccupiedSeats(rowIndex, seatIndex)
-    toggleSeat(seat)
   }
 
   const renderSeats = () => (
@@ -36,9 +35,7 @@ function MovieSeats(props) {
                 key={seat}
                 disabled={seatValue}
                 onClick={() => {
-                  handleClickSeat(seat, rowIndex, seatIndex)
-                  // toggleSeat(seat)
-                  // toggleOccupiedSeats(rowIndex, seatIndex)
+                  toggleSeat(seat)
                 }}
                 className={styles.seat}
               >

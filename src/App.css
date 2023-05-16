@@ -34,6 +34,7 @@ body {
   height: 120px;
   background: url('https://catherineasquithgallery.com/uploads/posts/2023-02/1676578602_catherineasquithgallery-com-p-krasivii-izumrudnii-fon-184.jpg')
     no-repeat bottom;
+  background-size: cover;
   position: sticky;
   top: 0;
   z-index: 10;

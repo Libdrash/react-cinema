@@ -15,21 +15,11 @@ function MovieItem(props) {
   const [comparison, setComparison] = useState(false)
   const [modalVisibility, setModalVisibility] = useState(false)
   const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
+  const [selectedSeatsList, setSelectedSeatsList] = useState([])
   const navigate = useNavigate()
-  // const [newSeats, setNewSeats] = useState([])
 
-  // useEffect(() => {
-  //   if (movie)
-  // console.log(movie.seats)
-  //     setNewSeats(movie.seats)
-  // }, [movie])
-
-  const toggleOccupiedSeats = (row, col) => {
-    // const upDatedSeats = [...newSeats]
-    // upDatedSeats[row][col] = 1
-    movie.seats[row][col] = 1
-    // console.log(upDatedSeats)
-    // console.log(row, col)
+  const toggleOccupiedSeats = (selectedSeats) => {
+    setSelectedSeatsList(selectedSeats)
   }
 
   const handleOpenModal = () => {
@@ -40,10 +30,20 @@ function MovieItem(props) {
   }
   const handleOkModal = () => {
     if (comparison) {
+      const updatedPlaces = movie.seats.map((row, rowIndex) =>
+        row.map((seat, seatIndex) => {
+          const isFree = selectedSeatsList.includes(`${rowIndex}-${seatIndex}`)
+          if (seat === 1) {
+            return 1
+          }
+          return isFree ? 1 : 0
+        })
+      )
       navigate('/')
       success()
-      axios.patch(`http://localhost:3000/movies/${id}`, { seats: movie.seats })
-      // .then((response) => console.log(response.data))
+      axios.patch(`http://localhost:3000/movies/${id}`, {
+        seats: updatedPlaces,
+      })
     } else {
       navigate(`/${id}`)
       error()

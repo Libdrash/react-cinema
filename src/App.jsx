@@ -6,6 +6,7 @@ import MoviesList from './components/moviesList/MoviesList'
 import SearchInput from './components/searchInput/SearchInput'
 import MovieItem from './components/movieItem/MovieItem'
 import './App.css'
+// хост с рандомным кодом лег, код приходит в local storage
 
 function App() {
   const { dataMovies } = useFetching()
@@ -45,7 +46,6 @@ function App() {
   const handlePressKeyFilterMovies = () => {
     if (movies.length === 1) {
       navigate(`/${movies[0].id}`)
-      movies.length = 0
       setSearch('')
     }
   }

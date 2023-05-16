@@ -10,16 +10,10 @@ function SearchInput(props) {
     handlePressKeyFilterMovies,
   } = props
 
-  const handlePressKeyButtonAndInput = (event) => {
-    if (event.keyCode === 13) {
-      handlePressKeyFilterMovies()
-    }
-  }
-
   return (
     <div className={styles.searchInput}>
       <input
-        onKeyDown={handlePressKeyButtonAndInput}
+        onKeyDown={handlePressKeyFilterMovies}
         value={search}
         onChange={handleSetSearchValue}
         type="text"
@@ -27,7 +21,7 @@ function SearchInput(props) {
       />
 
       <button
-        onKeyDown={handlePressKeyButtonAndInput}
+        onKeyDown={handlePressKeyFilterMovies}
         onClick={handleClickFilterMovies}
         type="button"
       >

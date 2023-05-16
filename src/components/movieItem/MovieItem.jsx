@@ -12,7 +12,7 @@ function MovieItem(props) {
   const { success, error } = props
   const { id } = useParams()
   const { movie } = useFetching(id)
-  const [comparison, setComparison] = useState(false)
+  const [isComparison, setIsComparison] = useState(false)
   const [modalVisibility, setModalVisibility] = useState(false)
   const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
   const [selectedSeatsList, setSelectedSeatsList] = useState([])
@@ -29,7 +29,7 @@ function MovieItem(props) {
     setModalVisibility(false)
   }
   const handleOkModal = () => {
-    if (comparison) {
+    if (isComparison) {
       const updatedSeats = movie.seats.map((row, rowIndex) =>
         row.map((seat, seatIndex) => {
           const isFree = selectedSeatsList.includes(`${rowIndex}-${seatIndex}`)
@@ -67,9 +67,9 @@ function MovieItem(props) {
   const handleBlurModalInputCode = (e) => {
     const code = JSON.parse(localStorage.getItem('key'))
     if (Number(e.target.value) === code) {
-      setComparison(true)
+      setIsComparison(true)
     } else {
-      setComparison(false)
+      setIsComparison(false)
     }
   }
 

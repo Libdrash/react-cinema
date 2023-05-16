@@ -43,8 +43,9 @@ function App() {
     setMovies(filteredMovies)
   }
 
-  const handlePressKeyFilterMovies = () => {
-    if (movies.length === 1) {
+  const handlePressKeyFilterMovies = (event) => {
+    if (event.key === 'Enter') handleClickFilterMovies()
+    if (movies.length === 1 && event.key === 'Enter') {
       navigate(`/${movies[0].id}`)
       setSearch('')
     }

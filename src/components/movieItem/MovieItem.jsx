@@ -30,7 +30,7 @@ function MovieItem(props) {
   }
   const handleOkModal = () => {
     if (comparison) {
-      const updatedPlaces = movie.seats.map((row, rowIndex) =>
+      const updatedSeats = movie.seats.map((row, rowIndex) =>
         row.map((seat, seatIndex) => {
           const isFree = selectedSeatsList.includes(`${rowIndex}-${seatIndex}`)
           if (seat === 1) {
@@ -42,7 +42,7 @@ function MovieItem(props) {
       navigate('/')
       success()
       axios.patch(`http://localhost:3000/movies/${id}`, {
-        seats: updatedPlaces,
+        seats: updatedSeats,
       })
     } else {
       navigate(`/${id}`)

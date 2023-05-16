@@ -7,7 +7,7 @@ const useFetching = (id) => {
   const [dataMovies, setMovies] = useState([])
   const [movie, setMovie] = useState(null)
   // const url = 'http://192.168.10.212:4000/movies'
-  const url = 'http://localhost:3000/movies'
+  const url = 'http://localhost:4000/movies'
 
   const fetchMovies = () => {
     axios

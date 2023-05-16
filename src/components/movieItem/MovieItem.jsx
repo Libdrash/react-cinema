@@ -41,7 +41,7 @@ function MovieItem(props) {
       )
       navigate('/')
       success()
-      axios.patch(`http://localhost:3000/movies/${id}`, {
+      axios.patch(`http://localhost:4000/movies/${id}`, {
         seats: updatedSeats,
       })
     } else {

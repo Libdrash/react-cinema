@@ -52,11 +52,8 @@ function App() {
   }
 
   const updateMovies = () => {
-    if (movies.length === 1) {
-      movies.length = 0
-    }
-    navigate('/')
     setSearch('')
+    navigate('/')
   }
 
   return (

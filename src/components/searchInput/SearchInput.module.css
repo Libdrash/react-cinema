@@ -16,6 +16,7 @@
   color: #dddddd;
   background-color: transparent;
   font-weight: 400;
+  max-height: 20px;
 }
 .searchInput input::placeholder {
   color: #dddddd;

@@ -18,9 +18,29 @@ body {
   margin: 0;
   font-weight: 100;
   font-size: 40px;
-  background: linear-gradient(45deg, #ffffff 30%, #40d05d 66%, #01551a 100%);
+  background: repeating-linear-gradient(
+    45deg,
+    #ffffff 30%,
+    #40d05d 66%,
+    #01551a 100%
+  );
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation-name: ani;
+  animation-duration: 10s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  background-size: 3em 3em, 2em 2em;
+}
+
+@keyframes ani {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
 }
 .App h3 {
   font-size: 20px;

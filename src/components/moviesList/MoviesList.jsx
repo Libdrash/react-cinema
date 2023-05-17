@@ -9,18 +9,20 @@ function MoviesList(props) {
 
   const renderMovies = () =>
     movies.map((movie) => (
-      <div className={styles.afisha__item} key={movie.id}>
-        <NavLink to={`/${movie.id}`}>
-          <img
-            className={styles.afisha__item__image}
-            src={movie.img}
-            alt={movie.name}
-          />
-        </NavLink>
-        <h3>{movie.name}</h3>
-        <p className={styles.afisha__item__price} type="button">
-          {movie.price} руб.
-        </p>
+      <div>
+        <div className={styles.afisha__item} key={movie.id}>
+          <NavLink to={`/${movie.id}`}>
+            <img
+              className={styles.afisha__item__image}
+              src={movie.img}
+              alt={movie.name}
+            />
+          </NavLink>
+          <h3>{movie.name}</h3>
+          <p className={styles.afisha__item__price} type="button">
+            {movie.price} руб.
+          </p>
+        </div>
       </div>
     ))
 

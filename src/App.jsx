@@ -38,7 +38,7 @@ function App() {
 
   const handleClickFilterMovies = () => {
     const filteredMovies = movies.filter((movie) =>
-      movie.name.toLowerCase().includes(search.toLowerCase())
+      movie.name.toLowerCase().includes(search.toLowerCase().replace(' ', ''))
     )
     setMovies(filteredMovies)
   }

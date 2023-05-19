@@ -9,7 +9,6 @@
 }
 
 .afisha__item {
-  display: flex;
   flex-direction: column;
   flex-wrap: wrap;
   line-height: normal;
@@ -20,6 +19,8 @@
   border-bottom-right-radius: 17px;
   border-top-right-radius: 17px;
   transition: 1s;
+  height: 350px;
+  overflow: scroll;
 }
 .afisha__item:hover {
   transition: 1s;
@@ -33,4 +34,7 @@
 h3,
 p {
   padding: 5px;
+}
+.afisha__item::-webkit-scrollbar {
+  width: 0;
 }

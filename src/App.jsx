@@ -21,6 +21,18 @@ function App() {
     if (search === '') setMovies(primaryMovies)
   }, [primaryMovies, search])
 
+  const followCursor = () => {
+    const el = document.querySelector('.follow-cursor')
+    window.addEventListener('mousemove', (e) => {
+      if (!e.target) return
+      el.style.left = `${e.pageX}px`
+      el.style.top = `${e.pageY}px`
+    })
+  }
+  useEffect(() => {
+    followCursor()
+  }, [])
+
   const successAlert = () =>
     alert.open({
       type: 'success',
@@ -50,9 +62,7 @@ function App() {
     }
   }
 
-  const handleClickHeader = () => {
-    setSearch('')
-  }
+  const handleClickHeader = () => setSearch('')
 
   return (
     <div className="App">
@@ -71,6 +81,7 @@ function App() {
           movies={movies}
         />
       </Content>
+      <div className="follow-cursor" />
     </div>
   )
 }

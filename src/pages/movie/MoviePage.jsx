@@ -7,7 +7,7 @@ import useFetching from '../../hooks/useFetchingMovies'
 import MovieSeats from '../../components/MovieSeats/MovieSeats'
 import ReturnButton from '../../components/ReturnButton/ReturnButton'
 import MovieDescription from '../../components/MovieDescription/MovieDescription'
-import MyModal from '../../components/MyModal/MyModal'
+import MovieModal from '../../components/MovieModal/MovieModal'
 import styles from './MoviePage.module.css'
 
 function MoviePage(props) {
@@ -88,7 +88,7 @@ function MoviePage(props) {
         onOpenModal={handleOpenModal}
         seats={movie.seats}
       />
-      <MyModal
+      <MovieModal
         modalCodeButtonDisabled={modalCodeButtonDisabled}
         showModal={showModal}
         onClickModalButtonFetch={handleClickModalButtonFetch}

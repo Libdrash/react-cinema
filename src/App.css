@@ -5,15 +5,14 @@ body {
     no-repeat top;
   background-size: cover;
   background-attachment: fixed;
+  position: relative;
 }
-
 .App {
   text-align: center;
   display: flex;
   flex-direction: column;
   color: #dddddd;
 }
-
 .App h1 {
   margin: 0;
   font-weight: 100;
@@ -64,4 +63,17 @@ body {
 .App .content {
   justify-content: center;
   display: flex;
+}
+.follow-cursor {
+  position: absolute;
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #01551a;
+  border-radius: 50%;
+  transform: translateY(-50%) translateX(-50%);
+  mix-blend-mode: difference;
+  z-index: 999;
+  pointer-events: none;
+  box-shadow: 3px 1px 10px black;
 }

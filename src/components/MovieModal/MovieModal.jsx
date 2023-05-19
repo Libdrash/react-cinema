@@ -4,7 +4,7 @@ import { Modal, Button } from 'antd'
 import MaskedInput from 'react-maskedinput'
 import styles from '../../pages/movie/MoviePage.module.css'
 
-function MyModal(props) {
+function MovieModal(props) {
   const {
     showModal,
     modalCodeButtonDisabled,
@@ -42,7 +42,7 @@ function MyModal(props) {
     </Modal>
   )
 }
-MyModal.propTypes = {
+MovieModal.propTypes = {
   submitUpdatedSeats: PropTypes.func.isRequired,
   onCloseModal: PropTypes.func.isRequired,
   onBlurModalInputCode: PropTypes.func.isRequired,
@@ -51,4 +51,4 @@ MyModal.propTypes = {
   showModal: PropTypes.bool.isRequired,
   modalCodeButtonDisabled: PropTypes.bool.isRequired,
 }
-export default MyModal
+export default MovieModal

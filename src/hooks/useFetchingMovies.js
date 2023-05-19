@@ -1,23 +1,15 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect } from 'react'
 import axios from 'axios'
-// import masterKey from '../master-key'
-// комментарии на случай очередной смены сервера
 
 const useFetching = (id) => {
-  const [dataMovies, setMovies] = useState([])
+  const [primaryMovies, setPrimaryMovies] = useState([])
   const [movie, setMovie] = useState(null)
-  // const url = 'http://192.168.10.212:4000/movies'
-  const url = 'http://localhost:4000/movies'
+  const url = process.env.REACT_APP_URL
 
-  const fetchMovies = () => {
-    axios
-      .get(url)
-      .then((response) => {
-        setMovies(response.data)
-      })
-      .catch((error) => {
-        throw ('Oh, No!', error)
-      })
+  const fetchMovies = async () => {
+    const response = await axios.get(url)
+    setPrimaryMovies(response.data)
   }
 
   useEffect(() => {
@@ -25,11 +17,11 @@ const useFetching = (id) => {
   }, [])
 
   useEffect(() => {
-    const foundMovie = dataMovies.find((item) => item.id === Number(id))
+    const foundMovie = primaryMovies.find((item) => item.id === Number(id))
     setMovie(foundMovie)
-  }, [dataMovies, id])
+  }, [primaryMovies, id])
 
-  return { dataMovies, movie }
+  return { primaryMovies, movie }
 }
 
 export default useFetching

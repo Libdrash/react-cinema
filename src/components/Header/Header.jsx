@@ -1,0 +1,36 @@
+import React from 'react'
+import { NavLink } from 'react-router-dom'
+import PropTypes from 'prop-types'
+import SearchInput from '../SearchInput/SearchInput'
+
+function Header(props) {
+  const {
+    onClickHeader,
+    onSetSearchValue,
+    onPressKeyFilterMovies,
+    onClickFilterMovies,
+    search,
+  } = props
+  return (
+    <div className="header">
+      <NavLink onClick={onClickHeader} to="/movies">
+        <h1>LOCinema</h1>
+      </NavLink>
+      <SearchInput
+        onClickHeader={onClickHeader}
+        onClickFilterMovies={onClickFilterMovies}
+        search={search}
+        onSetSearchValue={onSetSearchValue}
+        onPressKeyFilterMovies={onPressKeyFilterMovies}
+      />
+    </div>
+  )
+}
+Header.propTypes = {
+  search: PropTypes.string.isRequired,
+  onSetSearchValue: PropTypes.func.isRequired,
+  onClickFilterMovies: PropTypes.func.isRequired,
+  onPressKeyFilterMovies: PropTypes.func.isRequired,
+  onClickHeader: PropTypes.func.isRequired,
+}
+export default Header

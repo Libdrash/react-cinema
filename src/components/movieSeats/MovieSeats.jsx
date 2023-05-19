@@ -3,21 +3,21 @@ import { PropTypes } from 'prop-types'
 import styles from './MovieSeats.module.css'
 
 function MovieSeats(props) {
-  const { seats, toggleOccupiedSeats, handleOpenModal } = props
+  const { seats, bookSeats, onOpenModal } = props
+
   const [selectedSeats, setSelectedSeats] = useState([])
 
   useEffect(() => {
-    toggleOccupiedSeats(selectedSeats)
-  }, [selectedSeats, toggleOccupiedSeats])
+    bookSeats(selectedSeats)
+  }, [selectedSeats, bookSeats])
 
   const isSelected = (seat) => selectedSeats.includes(seat)
 
-  const toggleSeat = (seat) => {
-    if (isSelected(seat)) {
-      setSelectedSeats(selectedSeats.filter((str) => str !== seat))
-    } else {
-      setSelectedSeats([...selectedSeats, seat])
-    }
+  const handleSeatClick = (seat) => {
+    const updatedSeats = isSelected(seat)
+      ? selectedSeats.filter((str) => str !== seat)
+      : [...selectedSeats, seat]
+    setSelectedSeats(updatedSeats)
   }
 
   const renderSeats = () => (
@@ -35,7 +35,7 @@ function MovieSeats(props) {
                 key={seat}
                 disabled={seatValue}
                 onClick={() => {
-                  toggleSeat(seat)
+                  handleSeatClick(seat)
                 }}
                 className={styles.seat}
               >
@@ -58,7 +58,7 @@ function MovieSeats(props) {
       </div>
       <div className={styles.seatsList}>{renderSeats()}</div>
       <button
-        onClick={handleOpenModal}
+        onClick={onOpenModal}
         hidden={!selectedSeats.length}
         type="button"
         className={styles.payButton}
@@ -70,7 +70,7 @@ function MovieSeats(props) {
 }
 MovieSeats.propTypes = {
   seats: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.number)).isRequired,
-  handleOpenModal: PropTypes.func.isRequired,
-  toggleOccupiedSeats: PropTypes.func.isRequired,
+  onOpenModal: PropTypes.func.isRequired,
+  bookSeats: PropTypes.func.isRequired,
 }
 export default MovieSeats

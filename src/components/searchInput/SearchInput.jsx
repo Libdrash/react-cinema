@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 import PropTypes from 'prop-types'
 import React from 'react'
 import styles from './SearchInput.module.css'
@@ -5,24 +6,24 @@ import styles from './SearchInput.module.css'
 function SearchInput(props) {
   const {
     search,
-    handleSetSearchValue,
-    handleClickFilterMovies,
-    handlePressKeyFilterMovies,
+    onSetSearchValue,
+    onClickFilterMovies,
+    onPressKeyFilterMovies,
   } = props
 
   return (
     <div className={styles.searchInput}>
       <input
-        onKeyDown={handlePressKeyFilterMovies}
+        onKeyDown={onPressKeyFilterMovies}
         value={search}
-        onChange={handleSetSearchValue}
+        onChange={onSetSearchValue}
         type="text"
         placeholder="Search movie . . . "
       />
 
       <button
-        onKeyDown={handlePressKeyFilterMovies}
-        onClick={handleClickFilterMovies}
+        onKeyDown={onPressKeyFilterMovies}
+        onClick={onClickFilterMovies}
         type="button"
       >
         Find
@@ -32,9 +33,9 @@ function SearchInput(props) {
 }
 SearchInput.propTypes = {
   search: PropTypes.string.isRequired,
-  handleSetSearchValue: PropTypes.func.isRequired,
-  handleClickFilterMovies: PropTypes.func.isRequired,
-  handlePressKeyFilterMovies: PropTypes.func.isRequired,
+  onSetSearchValue: PropTypes.func.isRequired,
+  onClickFilterMovies: PropTypes.func.isRequired,
+  onPressKeyFilterMovies: PropTypes.func.isRequired,
 }
 
 export default SearchInput

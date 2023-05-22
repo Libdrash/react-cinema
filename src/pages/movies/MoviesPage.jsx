@@ -6,7 +6,7 @@ function MoviesPage(props) {
   const { movies } = props
 
   if (movies?.length === 0) {
-    return <h4>Not found</h4>
+    return <h4>Not found movies</h4>
   }
 
   return <MovieCard movies={movies} />

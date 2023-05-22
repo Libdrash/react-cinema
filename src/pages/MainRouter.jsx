@@ -14,7 +14,7 @@ function MainRouter(props) {
         element={<MoviePage error={errorAlert} success={successAlert} />}
       />
       <Route path="/" element={<MoviesPage movies={movies} />} />
-      <Route path="/*" element={<div>Not found</div>} />
+      <Route path="/*" element={<div>Not found movies</div>} />
     </Routes>
   )
 }

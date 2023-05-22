@@ -17,7 +17,10 @@ const useFetching = (id) => {
 
   useEffect(() => {
     const foundMovie = primaryMovies.find((item) => item.id === Number(id))
-    setMovie(foundMovie)
+    const regex = /[^1-6]/
+    const check = regex.test(id)
+    const result = check ? null : foundMovie
+    setMovie(result)
   }, [primaryMovies, id])
 
   return { primaryMovies, movie }

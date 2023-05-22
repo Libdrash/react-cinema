@@ -5,7 +5,7 @@ import styles from '../../pages/movie/MoviePage.module.css'
 function ReturnButton() {
   return (
     <div>
-      <NavLink to="/">
+      <NavLink to="/movies">
         <button className={styles.button_return} type="button">
           &lArr;
         </button>

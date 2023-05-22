@@ -25,7 +25,7 @@ body {
   );
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation-name: ani;
+  animation-name: animate;
   animation-duration: 10s;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -33,7 +33,7 @@ body {
   background-size: 3em 3em, 2em 2em;
 }
 
-@keyframes ani {
+@keyframes animate {
   from {
     background-position: 0 0;
   }

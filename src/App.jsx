@@ -24,7 +24,6 @@ function App() {
   const followCursor = () => {
     const el = document.querySelector('.follow-cursor')
     window.addEventListener('mousemove', (e) => {
-      if (!e.target) return
       el.style.left = `${e.pageX}px`
       el.style.top = `${e.pageY}px`
     })

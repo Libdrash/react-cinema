@@ -72,7 +72,9 @@ function MoviePage(props) {
     const isIdenticalCodeCorrect = isIdenticalCodes ? 1 : 0
     setIsCodeCorrect(Boolean(isIdenticalCodeCorrect))
   }
-
+  if (movie === null) {
+    return <div>Not found movie</div>
+  }
   if (!movie) {
     return <Spin />
   }

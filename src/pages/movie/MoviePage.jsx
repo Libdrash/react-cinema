@@ -14,6 +14,7 @@ function MoviePage(props) {
   const { success, error } = props
 
   const { id } = useParams()
+
   const { movie } = useFetching(id)
   const url = process.env.REACT_APP_URL
   const [isCodeCorrect, setIsCodeCorrect] = useState(false)

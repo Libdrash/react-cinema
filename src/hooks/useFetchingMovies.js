@@ -6,7 +6,6 @@ const useFetching = (id) => {
   const [primaryMovies, setPrimaryMovies] = useState([])
   const [movie, setMovie] = useState(null)
   const url = process.env.REACT_APP_URL
-
   const fetchMovies = async () => {
     const response = await axios.get(url)
     setPrimaryMovies(response.data)

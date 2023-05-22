@@ -14,9 +14,10 @@ function MoviePage(props) {
   const { success, error } = props
 
   const { id } = useParams()
-
   const { movie } = useFetching(id)
+
   const url = process.env.REACT_APP_URL
+
   const [isCodeCorrect, setIsCodeCorrect] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [modalCodeButtonDisabled, setModalCodeButtonDisabled] = useState(true)
@@ -28,7 +29,7 @@ function MoviePage(props) {
   const handleOpenModal = () => setShowModal(true)
   const handleCloseModal = () => setShowModal(false)
 
-  const submitUpdatedSeats = () => {
+  const handleSubmitUpdatedSeats = () => {
     if (isCodeCorrect) {
       const { seats } = movie
       const updatedSeats = seats.map((places, row) =>
@@ -49,9 +50,8 @@ function MoviePage(props) {
   }
 
   const handleChangeModalInput = (e) => {
-    const isIncludes = e.target.value.includes('_')
-    const isModalCodeButtonDisabled = isIncludes ? 1 : 0
-    setModalCodeButtonDisabled(Boolean(isModalCodeButtonDisabled))
+    const isPhoneNumberValid = e.target.value.includes('_')
+    setModalCodeButtonDisabled(Boolean(isPhoneNumberValid))
   }
 
   const handleClickModalButtonFetch = () => {
@@ -69,9 +69,9 @@ function MoviePage(props) {
   const handleBlurModalInputCode = (e) => {
     const code = JSON.parse(localStorage.getItem('key'))
     const isIdenticalCodes = Number(e.target.value) === code
-    const isIdenticalCodeCorrect = isIdenticalCodes ? 1 : 0
-    setIsCodeCorrect(Boolean(isIdenticalCodeCorrect))
+    setIsCodeCorrect(Boolean(isIdenticalCodes))
   }
+
   if (movie === null) {
     return <div>Not found movie</div>
   }
@@ -97,7 +97,7 @@ function MoviePage(props) {
         onClickModalButtonFetch={handleClickModalButtonFetch}
         onChangeModalInput={handleChangeModalInput}
         onBlurModalInputCode={handleBlurModalInputCode}
-        submitUpdatedSeats={submitUpdatedSeats}
+        onSubmitUpdatedSeats={handleSubmitUpdatedSeats}
         onCloseModal={handleCloseModal}
       />
     </div>

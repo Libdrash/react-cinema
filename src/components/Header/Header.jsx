@@ -12,7 +12,7 @@ function Header(props) {
     search,
   } = props
   return (
-    <div className="header">
+    <header className="header">
       <NavLink onClick={onClickHeader} to="/movies">
         <h1>LOCinema</h1>
       </NavLink>
@@ -23,7 +23,7 @@ function Header(props) {
         onSetSearchValue={onSetSearchValue}
         onPressKeyFilterMovies={onPressKeyFilterMovies}
       />
-    </div>
+    </header>
   )
 }
 Header.propTypes = {

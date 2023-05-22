@@ -8,7 +8,7 @@ function MovieModal(props) {
   const {
     showModal,
     modalCodeButtonDisabled,
-    submitUpdatedSeats,
+    onSubmitUpdatedSeats,
     onCloseModal,
     onBlurModalInputCode,
     onChangeModalInput,
@@ -18,7 +18,7 @@ function MovieModal(props) {
   return (
     <Modal
       className={styles.modal}
-      onOk={submitUpdatedSeats}
+      onOk={onSubmitUpdatedSeats}
       onCancel={onCloseModal}
       open={showModal}
       cancelText="Отмена"
@@ -43,7 +43,7 @@ function MovieModal(props) {
   )
 }
 MovieModal.propTypes = {
-  submitUpdatedSeats: PropTypes.func.isRequired,
+  onSubmitUpdatedSeats: PropTypes.func.isRequired,
   onCloseModal: PropTypes.func.isRequired,
   onBlurModalInputCode: PropTypes.func.isRequired,
   onChangeModalInput: PropTypes.func.isRequired,

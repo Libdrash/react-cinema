@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types'
 import React from 'react'
-import MovieCard from '../../components/MovieCard/MovieCard'
+import MoviesList from '../../components/MoviesList/MoviesList'
 
 function MoviesPage(props) {
   const { movies } = props
@@ -9,7 +9,7 @@ function MoviesPage(props) {
     return <h4>Not found movies</h4>
   }
 
-  return <MovieCard movies={movies} />
+  return <MoviesList movies={movies} />
 }
 MoviesPage.propTypes = {
   movies: PropTypes.arrayOf(

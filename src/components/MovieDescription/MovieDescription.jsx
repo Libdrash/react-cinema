@@ -6,15 +6,13 @@ function MovieDescription(props) {
   const { movie } = props
 
   return (
-    <div>
-      <div className={styles.itemContent}>
-        <img
-          className={styles.itemContent__movieImg}
-          src={movie.img}
-          alt={movie.name}
-        />
-        <p className={styles.itemContent__description}>{movie.description}</p>
-      </div>
+    <div className={styles.itemContent}>
+      <img
+        className={styles.itemContent__movieImg}
+        src={movie.img}
+        alt={movie.name}
+      />
+      <p className={styles.itemContent__description}>{movie.description}</p>
     </div>
   )
 }

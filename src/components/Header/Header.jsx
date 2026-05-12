@@ -1,7 +1,7 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
 import PropTypes from 'prop-types'
-import SearchInput from '../SearchInput/SearchInput'
+import SearchInput from '../searchInput/SearchInput'
 
 function Header(props) {
   const {

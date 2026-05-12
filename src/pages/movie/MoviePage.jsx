@@ -4,7 +4,7 @@ import { Spin } from 'antd'
 import { useParams, useNavigate } from 'react-router-dom'
 import { PropTypes } from 'prop-types'
 import useFetching from '../../hooks/useFetchingMovies'
-import MovieSeats from '../../components/MovieSeats/MovieSeats'
+import MovieSeats from '../../components/movieSeats/MovieSeats'
 import ReturnButton from '../../components/ReturnButton/ReturnButton'
 import MovieDescription from '../../components/MovieDescription/MovieDescription'
 import MovieModal from '../../components/MovieModal/MovieModal'
@@ -14,7 +14,7 @@ function MoviePage(props) {
   const { success, error } = props
 
   const { id } = useParams()
-  const { movie } = useFetching(id)
+  const { movie, isLoading } = useFetching(id)
 
   const url = process.env.REACT_APP_URL
 
@@ -72,11 +72,11 @@ function MoviePage(props) {
     setIsCodeCorrect(Boolean(isIdenticalCodes))
   }
 
-  if (movie === null) {
-    return <div>Not found movie</div>
+  if (isLoading) {
+    return <Spin />
   }
   if (!movie) {
-    return <Spin />
+    return <div>Not found movie</div>
   }
 
   return (
